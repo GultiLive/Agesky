@@ -3,7 +3,8 @@
 P=com.tepanti.agesky.test
 A=$P/com.tepanti.agesky.MainActivity
 mkdir -p shots
-adb install -r apk/*.apk
+adb install -r $(find apk -path '*debug*' -name '*.apk')
+adb install -r $(find apk -path '*release*' -name '*.apk')
 adb shell dumpsys webviewupdate | grep -i "current webview" > shots/info.txt
 adb logcat -c
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
@@ -25,6 +26,10 @@ look 11-widget-en 'demo=1&sky=sunset'
 look 12-widget-bn 'demo=1&sky=night&lang=bn'
 go 13-first-bn 'demo=1&sky=sunset&lang=bn&who=amina1' '' 4
 adb shell input swipe 540 1900 540 400 300; sleep 2; shot 14-scrolled
+# The released version, shrunk the way the Play Store gets it
+adb shell am start -W -n com.tepanti.agesky/com.tepanti.agesky.MainActivity --es page tools | grep TotalTime; sleep 8; shot 15-release-tools
+adb shell input tap 1000 200; sleep 3; shot 16-release-settings; focus release
+adb shell am force-stop com.tepanti.agesky
 # Notification: move the phone's clock past nine in the morning of a birthday (example: Amina, today)
 go 08-plan 'demo=1&sky=midday' ''
 adb root; sleep 4
