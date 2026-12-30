@@ -1,0 +1,81 @@
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 113.0.5672.136)
+TotalTime: 2383
+TotalTime: 1568
+ask:   mCurrentFocus=Window{9e1fdcf u0 com.tepanti.agesky.test/com.tepanti.agesky.MainActivity}
+TotalTime: 2002
+TotalTime: 1339
+TotalTime: 1285
+TotalTime: 1121
+tools:   mCurrentFocus=Window{9bd7dd3 u0 com.tepanti.agesky.test/com.tepanti.agesky.MainActivity}
+back-once:   mCurrentFocus=Window{9bd7dd3 u0 com.tepanti.agesky.test/com.tepanti.agesky.MainActivity}
+back-twice:   mCurrentFocus=Window{864afeb u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+TotalTime: 1574
+release:   mCurrentFocus=Window{3ff27cc u0 com.tepanti.agesky/com.tepanti.agesky.MainActivity}
+TotalTime: 1625
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="shown" value="20817" />
+    <int name="bg" value="-1837844" />
+    <string name="plan">{&quot;hour&quot;:9,&quot;channel&quot;:&quot;Birthday reminders&quot;,&quot;empty&quot;:&quot;Add your date of birth in AgeSky&quot;,&quot;items&quot;:[{&quot;d&quot;:20817,&quot;title&quot;:&quot;Amina has a birthday today&quot;,&quot;text&quot;:&quot;55 years. Tap to send a wish.&quot;,&quot;page&quot;:&quot;person-amina1&quot;},{&quot;d&quot;:20860,&quot;title&quot;:&quot;Final exam: today&quot;,&quot;text&quot;:&quot;Thursday, February 11, 2027&quot;,&quot;page&quot;:&quot;tools&quot;},{&quot;d&quot;:20877,&quot;title&quot;:&quot;Leah has a birthday today&quot;,&quot;text&quot;:&quot;27 years. Tap to send a wish.&quot;,&quot;page&quot;:&quot;person-leah1&quot;},{&quot;d&quot;:20881,&quot;title&quot;:&quot;Happy birthdayThu Feb 11 08:59:50 UTC 2027
+021108592027.50                 android.text=String (Thursday, February 11, 2027)
+021108592027.50                 android.title=String (Final exam: today)
+Thu Feb 11 09:01:00 UTC 2027
+021109012027.00                 android.text=String (Thursday, February 11, 2027)
+021109012027.00                 android.title=String (Final exam: today)
+Sun Feb 28 09:01:00 UTC 2027
+022809012027.00                 android.text=String (27 years. Tap to send a wish.)
+022809012027.00                 android.text=String (Thursday, February 11, 2027)
+022809012027.00                 android.title=String (Final exam: today)
+022809012027.00                 android.title=String (Leah has a birthday today)
+      tag=*walarm*:com.tepanti.agesky.FIRE
+      type=RTC_WAKEUP origWhen=2027-03-04 09:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+3d23h58m32s793ms app_standby=-27s180ms device_idle=-- battery_saver=-27s180ms tare=-27s180ms
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=-1m27s208ms app_standby=-52s200ms device_idle=-- battery_saver=-52s200ms tare=-52s200ms
+      #2: Reason=alarm_cancelled elapsed=-52s200ms rtc=2027-02-11 09:01:00.035
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+16d23h58m7s765ms app_standby=-1m47s225ms device_idle=-- battery_saver=-1m47s225ms tare=-1m47s225ms
+      #3: Reason=alarm_cancelled elapsed=-1m57s53ms rtc=2027-02-11 08:59:50.219
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=-1m47s272ms app_standby=-2m12s389ms device_idle=-- battery_saver=-2m12s389ms tare=-2m12s389ms
+      #4: Reason=alarm_cancelled elapsed=-2m12s390ms rtc=2026-12-30 16:26:48.356
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-2m12s680ms device_idle=-- battery_saver=-2m12s680ms tare=-2m12s680ms
+      #5: Reason=alarm_cancelled elapsed=-2m13s938ms rtc=2026-12-30 16:26:46.807
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-2m35s520ms device_idle=-- battery_saver=-2m35s520ms tare=-2m35s520ms
+      #6: Reason=alarm_cancelled elapsed=-2m35s520ms rtc=2026-12-30 16:26:25.225
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-2m35s789ms device_idle=-- battery_saver=-2m35s789ms tare=-2m35s789ms
+      #7: Reason=alarm_cancelled elapsed=-2m47s928ms rtc=2026-12-30 16:26:12.817
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-2m48s270ms device_idle=-- battery_saver=-2m48s270ms tare=-2m48s270ms
+      #8: Reason=alarm_cancelled elapsed=-3m0s132ms rtc=2026-12-30 16:26:00.613
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-3m0s377ms device_idle=-- battery_saver=-3m0s377ms tare=-3m0s377ms
+      #9: Reason=alarm_cancelled elapsed=-3m18s241ms rtc=2026-12-30 16:25:42.504
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-3m18s612ms device_idle=-- battery_saver=-3m18s612ms tare=-3m18s612ms
+      #10: Reason=alarm_cancelled elapsed=-3m28s361ms rtc=2026-12-30 16:25:32.384
+--
+          type=RTC_WAKEUP tag=*walarm*:com.tepanti.agesky.FIRE 
+          policyWhenElapsed: requester=+42d16h30m59s255ms app_standby=-3m28s597ms device_idle=-- battery_saver=-3m28s597ms tare=-3m28s597ms
+  
+--
+      *walarm*:com.tepanti.agesky.FIRE
+    +36ms running, 4 wakeups, 4 alarms: u0a61:com.android.providers.calendar
+      *walarm*:com.android.providers.calendar.intent.CalendarProvider2
+--
+      *walarm*:com.tepanti.agesky.FIRE
+  
+  Alarm manager stats:
