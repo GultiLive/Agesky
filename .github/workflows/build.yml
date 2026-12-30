@@ -81,6 +81,14 @@ jobs:
           path: play/
           retention-days: 60
 
+      - name: Keep the bundle on a separate branch until the key is set
+        if: env.SIGNED == 'no'
+        run: |
+          mkdir bundle && cp app/build/outputs/bundle/release/*.aab "bundle/AgeSky-1.0.$GITHUB_RUN_NUMBER-unsigned.aab"
+          cd bundle && git init -q -b ci-bundle && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-bundle
+
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
