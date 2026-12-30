@@ -18,7 +18,7 @@ assert 'native.js' in h and '"worker":null' in h and '.php' not in h
 open(w+'/index.html','w',encoding='utf-8').write(h)
 c=open(w+'/assets/css/app.css',encoding='utf-8').read()
 c=c.replace('env(safe-area-inset-top)','var(--sat, 0px)').replace('env(safe-area-inset-bottom)','var(--sab, 0px)')
-c+='\n/* ---------- inside the app ---------- */\nbody { -webkit-user-select: none; user-select: none; }\ninput, textarea { -webkit-user-select: text; user-select: text; }\n#native-settings .unsaved { margin: 0 0 6px; background: var(--ground); }\n#native-settings .unsaved .btn { flex: none; }\n#native-settings .switch { margin-top: 0; padding: 14px 0; border-top: 0; border-bottom: 1px solid var(--line); }\n#native-settings .options { margin-top: 14px; }\n.native-about { margin-top: 14px; line-height: 2; }\n'
+c+='\n/* ---------- inside the app ---------- */\nbody { -webkit-user-select: none; user-select: none; }\ninput, textarea { -webkit-user-select: text; user-select: text; }\n#native-settings .unsaved { margin: 0 0 6px; background: var(--ground); }\n#native-settings .unsaved .btn { flex: none; }\n#native-settings .switch { margin-top: 0; padding: 14px 0; border-top: 0; border-bottom: 1px solid var(--line); }\n#native-settings .options { margin-top: 14px; }\n#status-shade { position: fixed; z-index: 4; top: 0; left: 0; right: 0; height: var(--sat, 0px); background: var(--ground); opacity: 0; transition: opacity .15s; pointer-events: none; }\n#status-shade.on { opacity: 1; }\n.native-about { margin-top: 14px; line-height: 2; }\n'
 open(w+'/assets/css/app.css','w',encoding='utf-8').write(c)
 # The app rounds the place to about 10 km, the website to about 1 km.
 p=w+'/assets/js/i18n.js'; s=open(p,encoding='utf-8').read(); n=0

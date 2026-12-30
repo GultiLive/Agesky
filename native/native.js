@@ -195,6 +195,12 @@ window.AC = window.AC || {};
     document.addEventListener('click', soon); document.addEventListener('change', function (e) { if (e.target.name === 'lang') { setTimeout(drawSettings, 50); } soon(); });
     document.addEventListener('submit', soon);
 
+    /* Below the sky, keep the page from running under the phone's clock and battery. */
+    var sky = document.getElementById('sky'), top = document.createElement('div');
+    top.id = 'status-shade'; document.body.appendChild(top);
+    function shade() { top.classList.toggle('on', window.scrollY > sky.offsetHeight - 70); }
+    window.addEventListener('scroll', shade, { passive: true });
+
     /* Status and navigation bar icons follow the sky. */
     var last = '';
     function bars() {

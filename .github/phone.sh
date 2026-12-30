@@ -20,6 +20,11 @@ go 05-milestones-ar 'demo=1&sky=dusk&lang=ar' milestones
 go 06-tools 'demo=1&sky=afternoon' tools; focus tools
 adb shell input keyevent KEYCODE_BACK; sleep 4; shot 07-back-once; focus back-once
 adb shell input keyevent KEYCODE_BACK; sleep 3; focus back-twice
+look() { adb shell am force-stop $P; adb shell "am start -W -n $A --es query '$2' --es look widget" > /dev/null; sleep 10; shot "$1"; }
+look 11-widget-en 'demo=1&sky=sunset'
+look 12-widget-bn 'demo=1&sky=night&lang=bn'
+go 13-first-bn 'demo=1&sky=sunset&lang=bn&who=amina1' '' 4
+adb shell input swipe 540 1900 540 400 300; sleep 2; shot 14-scrolled
 # Notification: move the phone's clock past nine in the morning of a birthday (example: Amina, today)
 go 08-plan 'demo=1&sky=midday' ''
 adb root; sleep 4

@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
+import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
@@ -64,6 +66,7 @@ final class Reminders {
                 .setStyle(new Notification.BigTextStyle().bigText(i.text))
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setAutoCancel(true)
+                .setTimeoutAfter(Duration.between(LocalDateTime.now(), LocalDate.now().plusDays(1).atStartOfDay()).toMillis()) // gone by tomorrow
                 .setContentIntent(PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
                 .build();
         c.getSystemService(NotificationManager.class).notify(id, n);

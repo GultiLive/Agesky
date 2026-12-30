@@ -336,4 +336,6 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 #native-settings .unsaved .btn { flex: none; }
 #native-settings .switch { margin-top: 0; padding: 14px 0; border-top: 0; border-bottom: 1px solid var(--line); }
 #native-settings .options { margin-top: 14px; }
+#status-shade { position: fixed; z-index: 4; top: 0; left: 0; right: 0; height: var(--sat, 0px); background: var(--ground); opacity: 0; transition: opacity .15s; pointer-events: none; }
+#status-shade.on { opacity: 1; }
 .native-about { margin-top: 14px; line-height: 2; }

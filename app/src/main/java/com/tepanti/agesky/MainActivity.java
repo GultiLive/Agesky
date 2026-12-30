@@ -88,6 +88,7 @@ public final class MainActivity extends Activity {
         edgeToEdge(); // after setContentView, which applies the theme's values again
         openWeb(getIntent());
         holdSplash();
+        if (BuildConfig.DEBUG && "widget".equals(getIntent().getStringExtra("look"))) showWidget();
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
     }
 
@@ -124,6 +125,15 @@ public final class MainActivity extends Activity {
         String p = page(i);
         if (p.startsWith("person-")) js("AgeSkyApp.person('" + p.substring(7) + "')");
         else if (!p.isEmpty()) js("AgeSkyApp.page('" + p + "')");
+    }
+
+    /** Test builds only: the widget at its usual size, so automatic checks can photograph it. */
+    private void showWidget() {
+        float d = getResources().getDisplayMetrics().density;
+        FrameLayout.LayoutParams at = new FrameLayout.LayoutParams(Math.round(340 * d), Math.round(130 * d));
+        at.leftMargin = Math.round(20 * d);
+        at.topMargin = Math.round(260 * d);
+        ui.postDelayed(() -> root.addView(AgeWidget.build(this).apply(this, root), at), 4000);
     }
 
     // ---------- edges of the screen ----------
