@@ -48,8 +48,10 @@
   }
   function timeText(h, mi) {
     var pref = S.data.settings.clock, opts = { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' };
-    if (pref === '12') { opts.hour12 = true; } else if (pref === '24') { opts.hourCycle = 'h23'; opts.hour = '2-digit'; } else {
-      try { opts.hour12 = !!new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hour12; } catch (e) { opts.hour12 = false; }
+    if (pref === '12') { opts.hourCycle = 'h12'; } else if (pref === '24') { opts.hourCycle = 'h23'; opts.hour = '2-digit'; } else {
+      var twelve = false;
+      try { twelve = !!new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' }).resolvedOptions().hour12; } catch (e) { /* 24-hour */ }
+      opts.hourCycle = twelve ? 'h12' : 'h23';
     }
     return new Intl.DateTimeFormat(I.code === 'en' ? 'en-GB' : I.locale(), opts).format(new Date(Date.UTC(2000, 0, 1, h, mi))).replace(/\b(am|pm)\b/, function (x) { return x.toUpperCase(); });
   }
@@ -355,7 +357,7 @@
 
   function renderTools() {
     if (!tools) { initTools(); }
-    $$('.date-btn').forEach(function (b) {
+    $$('.date-btn[data-date]').forEach(function (b) {
       var v = tools[b.dataset.date];
       b.innerHTML = v ? (v.name || v.self ? '<b>' + esc(chip(v)) + '</b> ' : '') + dateText(v) : T('choose');
       b.classList.toggle('unset', !v);
