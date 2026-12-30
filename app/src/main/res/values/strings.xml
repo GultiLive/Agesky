@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">AgeSky</string>
+    <string name="widget_name">Age and next birthday</string>
+    <string name="widget_about">Your age today, the days to your next birthday and whose birthday comes next.</string>
+</resources>

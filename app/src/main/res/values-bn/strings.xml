@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">বয়স ও পরের জন্মদিন</string>
+    <string name="widget_about">আজকের বয়স, পরের জন্মদিনের কত দিন বাকি আর সামনে কার জন্মদিন।</string>
+</resources>

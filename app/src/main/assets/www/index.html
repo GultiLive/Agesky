@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgeSky: Age Calculator</title>
+<meta name="description" content="Your exact age to the second, birthday countdowns and life milestones. Works offline, no account needed.">
+<meta name="theme-color" content="#46A6E8">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-view="age">
+<script type="application/json" id="app-config">{"weatherApi":"api/weather","worker":null,"name":"AgeSky: Age Calculator"}</script>
+
+<header id="sky">
+  <div class="sky-back" aria-hidden="true">
+    <div id="sky-sun"></div>
+    <div id="sky-moon"></div>
+    <div id="sky-clouds"></div>
+    <canvas id="sky-canvas"></canvas>
+    <svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none">
+      <path class="hill-back" d="M0 46C46 22 88 20 136 38s86 22 134-2 90-24 130-4v60H0z"/>
+      <path class="hill-front" d="M0 70c62-26 118-22 178-6s138 18 222-14v42H0z"/>
+    </svg>
+  </div>
+
+  <div class="bar">
+    <p class="brand">AgeSky</p>
+    <button type="button" class="sky-chip" data-open="sky-sheet" data-t-label="change_sky" aria-label="Change the sky"><span id="chip-icon"></span><span id="chip-text"></span></button>
+    <button type="button" class="icon-btn" data-open="settings-sheet" data-t-label="settings" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18.500 7H20M4 17h1.500M11 17h9"/><circle cx="15.700" cy="7" r="2.700"/><circle cx="8.300" cy="17" r="2.700"/></svg></button>
+  </div>
+
+  <div class="hero" id="hero">
+    <div id="hero-ask" hidden>
+      <h1 data-t="ask_title">When were you born?</h1>
+      <p data-t="ask_sub">See your exact age, right down to the second.</p>
+      <button type="button" class="lang-btn" data-open="language-sheet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.200"/><path d="M2.800 12h18.400M12 2.800c5.600 5.400 5.600 13 0 18.400M12 2.800c-5.600 5.400-5.600 13 0 18.400"/></svg><span class="lang-name">English</span></button>
+    </div>
+    <div id="hero-age" hidden>
+      <h1 class="sr" id="hero-sr"></h1>
+      <div id="hero-orbit" aria-hidden="true"></div>
+      <p class="hero-rest" id="hero-rest" aria-hidden="true"></p>
+      <p class="hero-clock" id="hero-clock" aria-hidden="true"></p>
+    </div>
+    <h1 id="hero-title" hidden></h1>
+  </div>
+</header>
+<main id="main">
+<section class="view" id="view-age" data-t-label="age" aria-label="Age">
+  <div id="first-run" hidden>
+    <div id="form-home"></div>
+  </div>
+
+  <div id="result" hidden>
+    <div class="chips" id="chips" role="group" data-t-label="whose_age" aria-label="Whose age to show"></div>
+
+    <div class="unsaved" id="unsaved" hidden>
+      <p data-t="unsaved">This one isn’t saved.</p>
+      <button type="button" class="btn small" id="save-draft" data-t="save_people">Save to People</button>
+    </div>
+
+    <div class="cols">
+      <div>
+        <section class="next">
+          <h2 id="next-title"></h2>
+          <p id="next-date"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="add-birthday"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800V6.500M16 2.800V6.500"/></svg><span data-t="add_cal">Add to calendar</span></button>
+            <button type="button" class="btn quiet" id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.800 7.300 12 3.200l4.200 4.100M5 12.500v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share_age">Share age</span></button>
+            <button type="button" class="btn quiet" id="wish" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-8.500L7 21v-3.500H4A1.500 1.500 0 0 1 2.500 16V7A1.500 1.500 0 0 1 4 5.500zM12 14.800c-2.400-1.500-3.300-2.700-3.300-3.900 0-1.900 2.300-2.300 3.300-.700 1-1.600 3.300-1.200 3.300.700 0 1.200-.900 2.400-3.300 3.900z"/></svg><span data-t="wish">Send a wish</span></button>
+          </div>
+          <div class="keep-note" id="keep-note" hidden>
+            <h3 data-t="note_t">Gift ideas and notes</h3>
+            <p id="keep-note-text"></p>
+            <button type="button" class="link" id="edit-note" data-t="note_edit">Edit</button>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="totals-title"></h2>
+          <dl class="ledger" id="totals"></dl>
+          <p class="note" id="time-note"></p>
+        </section>
+
+        <section>
+          <h2 data-t="months_t">Every month so far</h2>
+          <p class="note" id="months-text"></p>
+          <div class="months" id="months" aria-hidden="true"></div>
+        </section>
+
+        <section>
+          <h2 data-t="ahead_t">Birthdays ahead</h2>
+          <dl class="ledger dates" id="ahead"></dl>
+        </section>
+
+        <section class="install-row" id="install-row" hidden>
+          <p data-t="install_text">Keep AgeSky on your home screen. It opens without internet.</p>
+          <button type="button" class="btn small" data-install data-t="install">Install</button>
+        </section>
+      </div>
+
+      <div>
+        <section class="born">
+          <h2 id="born-title"></h2>
+          <div class="born-row">
+            <div id="born-moon"></div>
+            <p id="born-line"></p>
+          </div>
+          <dl class="facts" id="born-facts"></dl>
+        </section>
+
+        <section>
+          <h2 data-t="light_t">Birthday light</h2>
+          <div class="light" id="light" aria-hidden="true"></div>
+          <p id="light-text"></p>
+        </section>
+
+        <section>
+          <h2 data-t="cal_t">The same day in other calendars</h2>
+          <dl class="calendars" id="calendars"></dl>
+          <p class="note" data-t="cal_note">Months that begin with the sighting of the moon can differ by a day from place to place.</p>
+        </section>
+
+        <section>
+          <h2 id="planets-title" data-t="planets_title">Age on other planets</h2>
+          <div class="planets" id="planets" tabindex="0" role="list" aria-labelledby="planets-title"></div>
+        </section>
+
+        <section>
+          <h2 data-t="along_title">Along the way</h2>
+          <ul class="along" id="along"></ul>
+        </section>
+
+        <section>
+          <h2 data-t="world_t">The world then and now</h2>
+          <dl class="world" id="world"></dl>
+          <p class="note" data-t="world_p">People on Earth, estimated</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-people" data-t-label="people" aria-label="People" hidden>
+  <ul class="people" id="people-list"></ul>
+  <div class="empty" id="people-empty" hidden>
+    <h2 data-t="empty_people">Nobody here yet</h2>
+    <p data-t="empty_people_p">Add family and friends to see their ages and whose birthday comes next.</p>
+  </div>
+  <button type="button" class="btn wide" id="add-person"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="add_birthday">Add a birthday</span></button>
+  <section class="together" id="together" hidden>
+    <h2 data-t="tg_t">All together</h2>
+    <dl class="facts" id="together-facts"></dl>
+  </section>
+</section>
+<section class="view" id="view-milestones" data-t-label="milestones" aria-label="Milestones" hidden>
+  <div class="chips" id="ms-chips" role="group" data-t-label="whose_ms" aria-label="Whose milestones to show"></div>
+  <div class="empty" id="ms-empty" hidden>
+    <h2 data-t="empty_ms">No milestones yet</h2>
+    <p data-t="empty_ms_p">Enter a date of birth and the big round numbers ahead will show up here.</p>
+    <button type="button" class="btn" data-go="age" data-t="enter_dob">Enter date of birth</button>
+  </div>
+  <div id="ms-body">
+    <ol class="timeline" id="ms-next"></ol>
+    <details class="past"><summary data-t="passed">Already passed</summary><ol class="timeline done" id="ms-past"></ol></details>
+  </div>
+</section>
+<section class="view" id="view-tools" data-t-label="tools" aria-label="Tools" hidden>
+  <div class="segments grid" role="tablist" data-t-label="tool" aria-label="Tool">
+    <button type="button" role="tab" id="tab-on" aria-controls="tool-on" aria-selected="true" data-t="t_on">Age on a date</button>
+    <button type="button" role="tab" id="tab-compare" aria-controls="tool-compare" aria-selected="false" tabindex="-1" data-t="t_cmp">Compare</button>
+    <button type="button" role="tab" id="tab-days" aria-controls="tool-days" aria-selected="false" tabindex="-1" data-t="t_days">Days between</button>
+    <button type="button" role="tab" id="tab-when" aria-controls="tool-when" aria-selected="false" tabindex="-1" data-t="t_when">When will I be</button>
+    <button type="button" role="tab" id="tab-count" aria-controls="tool-count" aria-selected="false" tabindex="-1" data-t="t_count">Countdown</button>
+    <button type="button" role="tab" id="tab-pet" aria-controls="tool-pet" aria-selected="false" tabindex="-1" data-t="t_pet">Pet age</button>
+  </div>
+
+  <div class="tool" id="tool-on" role="tabpanel" aria-labelledby="tab-on">
+    <div class="fields">
+      <div class="field"><span class="label" id="l-on-birth" data-t="dob">Date of birth</span><button type="button" class="date-btn" data-date="onBirth" aria-describedby="l-on-birth"></button></div>
+      <div class="field"><span class="label" id="l-on-date" data-t="age_on">Age on</span><button type="button" class="date-btn" data-date="onDate" aria-describedby="l-on-date"></button></div>
+    </div>
+    <div class="answer" id="answer-on" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="tool-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="fields">
+      <div class="field"><span class="label" id="l-cmp-a" data-t="dob_1">First date of birth</span><button type="button" class="date-btn" data-date="cmpA" aria-describedby="l-cmp-a"></button></div>
+      <div class="field"><span class="label" id="l-cmp-b" data-t="dob_2">Second date of birth</span><button type="button" class="date-btn" data-date="cmpB" aria-describedby="l-cmp-b"></button></div>
+    </div>
+    <div class="answer" id="answer-compare" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="tool-days" role="tabpanel" aria-labelledby="tab-days" hidden>
+    <div class="fields">
+      <div class="field"><span class="label" id="l-from" data-t="from">From</span><button type="button" class="date-btn" data-date="from" aria-describedby="l-from"></button></div>
+      <div class="field"><span class="label" id="l-to" data-t="to">To</span><button type="button" class="date-btn" data-date="to" aria-describedby="l-to"></button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="count-last"><span data-t="count_last">Count the last day too</span></label>
+    <div class="answer" id="answer-days" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="tool-when" role="tabpanel" aria-labelledby="tab-when" hidden>
+    <div class="fields">
+      <div class="field"><span class="label" id="l-when" data-t="dob">Date of birth</span><button type="button" class="date-btn" data-date="whenBirth" aria-describedby="l-when"></button></div>
+      <div class="field">
+        <label for="when-age" data-t="when_age">Age</label>
+        <div class="stepper">
+          <button type="button" class="icon-btn" id="when-less" data-t-label="less" aria-label="One year less"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="when-age" maxlength="3" autocomplete="off">
+          <button type="button" class="icon-btn" id="when-more" data-t-label="more" aria-label="One year more"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="answer" id="answer-when" aria-live="polite"></div>
+  </div>
+
+  <div class="tool" id="tool-count" role="tabpanel" aria-labelledby="tab-count" hidden>
+    <ul class="events" id="events"></ul>
+    <p class="note" id="events-empty" data-t="ev_none">Nothing here yet. Add an exam, a trip or a wedding to see the days left.</p>
+    <form class="fields" id="event-form" novalidate>
+      <div class="field"><label for="event-name" data-t="ev_name">What are you counting down to?</label><input type="text" id="event-name" maxlength="60" autocomplete="off"></div>
+      <div class="field"><span class="label" id="l-event" data-t="ev_date">Date</span><button type="button" class="date-btn" data-date="event" aria-describedby="l-event"></button></div>
+      <label class="check"><input type="checkbox" id="event-yearly"><span data-t="ev_yearly">Repeats every year</span></label>
+      <p class="error" id="event-error" role="alert"></p>
+      <button type="submit" class="btn wide" data-t="ev_add">Add countdown</button>
+    </form>
+  </div>
+
+  <div class="tool" id="tool-pet" role="tabpanel" aria-labelledby="tab-pet" hidden>
+    <div class="fields">
+      <div class="options" id="pet-kinds" role="radiogroup" data-t-label="pet_kind" aria-label="Pet"></div>
+      <div class="field"><span class="label" id="l-pet" data-t="pet_dob">Your pet’s date of birth</span><button type="button" class="date-btn" data-date="petBirth" aria-describedby="l-pet"></button></div>
+    </div>
+    <div class="answer" id="answer-pet" aria-live="polite"></div>
+    <p class="note" data-t="pet_note">Based on charts from the American Veterinary Medical Association. Breeds differ.</p>
+  </div>
+</section>
+</main>
+<nav id="tabs" data-t-label="main" aria-label="Main">
+  <a href="#age" data-tab="age" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.600" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="2.600" fill="currentColor" stroke="none"/><circle cx="20.600" cy="9.600" r="1.900" fill="currentColor" stroke="none"/></svg><span data-t="age">Age</span></a>
+  <a href="#people" data-tab="people"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.4-3.700 3-6 6.500-6s6.100 2.300 6.500 6M15.500 5.300a3.500 3.500 0 0 1 0 6.400M18 14.600c2 .8 3.200 2.600 3.500 5.400"/></svg><span data-t="people">People</span></a>
+  <a href="#milestones" data-tab="milestones"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 21.500V3.500M5.500 4.500c4-2.200 7.500 2 13 0v9.500c-5.500 2-9-2.200-13 0"/></svg><span data-t="milestones">Milestones</span></a>
+  <a href="#tools" data-tab="tools"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.800" width="16" height="18.400" rx="3"/><path d="M8 7.300h8"/><path d="M8.200 12h.01M12 12h.01M15.800 12h.01M8.200 16.500h.01M12 16.500h.01M15.800 16.500h.01" stroke-width="2.400"/></svg><span data-t="tools">Tools</span></a>
+</nav>
+<dialog class="sheet" id="birth-sheet" aria-labelledby="birth-title">
+  <div class="sheet-head"><h2 id="birth-title">Date of birth</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="form-sheet">
+    <form id="birth-form" novalidate>
+      <div class="wheels" id="birth-wheels"></div>
+      <p class="picked" id="birth-picked" aria-live="polite"></p>
+      <div class="field name-field">
+        <label for="birth-name" id="birth-name-label">Name</label>
+        <input type="text" id="birth-name" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Optional">
+      </div>
+      <label class="check"><input type="checkbox" id="birth-has-time"><span data-t="know_time">I know the time of birth</span></label>
+      <div class="field" id="birth-time-field" hidden>
+        <label for="birth-time" data-t="time">Time of birth</label>
+        <input type="time" id="birth-time" value="12:00">
+      </div>
+      <div class="field" id="birth-note-field" hidden>
+        <label for="birth-note" data-t="note_t">Gift ideas and notes</label>
+        <textarea id="birth-note" rows="3" maxlength="400"></textarea>
+      </div>
+      <label class="check" id="birth-keep-row"><input type="checkbox" id="birth-keep"><span data-t="save_people">Save to People</span></label>
+      <p class="error" id="birth-error" role="alert"></p>
+      <button type="submit" class="btn wide" id="birth-submit">Calculate age</button>
+      <button type="button" class="btn wide danger" id="birth-delete" data-t="del_birthday" hidden>Delete this birthday</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="date-sheet" aria-labelledby="date-title">
+  <div class="sheet-head"><h2 id="date-title">Choose a date</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="chips" id="date-people" role="group" data-t-label="use_saved" aria-label="Use a saved birthday"></div>
+  <div class="wheels" id="date-wheels"></div>
+  <p class="picked" id="date-picked" aria-live="polite"></p>
+  <button type="button" class="btn wide" id="date-done" data-t="use_date">Use this date</button>
+</dialog>
+
+<dialog class="sheet" id="sky-sheet" aria-labelledby="sky-title">
+  <div class="sheet-head"><h2 id="sky-title" data-t="your_sky">Your sky</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p class="lead" id="sky-lead"></p>
+  <div class="moods" id="moods" role="radiogroup" data-t-label="time_of_day" aria-label="Time of day"></div>
+  <h3 data-t="weather">Weather</h3>
+  <div class="options" id="weathers" role="radiogroup" data-t-label="weather" aria-label="Weather"></div>
+  <label class="switch"><span><b data-t="live">Live weather</b><small id="live-note">Matches the sky to the weather outside. Uses your location and the internet.</small></span><input type="checkbox" role="switch" id="live-weather"></label>
+</dialog>
+
+<dialog class="sheet" id="settings-sheet" aria-labelledby="settings-title">
+  <div class="sheet-head"><h2 id="settings-title" data-t="settings">Settings</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <button type="button" class="btn wide" id="install" data-install data-t="install_app" hidden>Install the app</button>
+  <p class="note" id="install-ios" data-t="install_ios" hidden>To install on iPhone or iPad, tap Share in Safari, then Add to Home Screen.</p>
+
+  <h3 data-t="language">Language</h3>
+  <button type="button" class="date-btn lang-row" data-open="language-sheet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.200"/><path d="M2.800 12h18.400M12 2.800c5.600 5.400 5.600 13 0 18.400M12 2.800c-5.600 5.400-5.600 13 0 18.400"/></svg><span class="lang-name">English</span></button>
+  <h3 data-t="clock">Clock</h3>
+  <div class="options" id="clock-options" role="radiogroup" data-t-label="clock" aria-label="Clock"></div>
+  <h3 data-t="leap">29 February birthdays, in years without one</h3>
+  <div class="options" id="leap-options" role="radiogroup" data-t-label="leap" aria-label="29 February birthdays"></div>
+
+  <h3 data-t="data">Your data</h3>
+  <p class="note" data-t="data_note">Birthdays are saved only on this device. Save a backup file before you change phones or clear your browser.</p>
+  <div class="stack">
+    <button type="button" class="btn quiet" id="backup" data-t="backup">Save a backup file</button>
+    <button type="button" class="btn quiet" id="restore" data-t="restore">Restore from a backup</button>
+    <input type="file" id="restore-file" accept=".json,application/json" hidden>
+    <button type="button" class="btn quiet danger" id="wipe" data-t="wipe">Delete everything</button>
+  </div>
+
+  <h3 data-t="about">About</h3>
+  <p class="note"><span data-t="about_1">AgeSky works without internet and has no accounts, ads or tracking.</span> <span data-t="about_2">Live weather is off until you turn it on. It then sends your location, rounded to about 1 km, to get the forecast.</span> <span data-t="about_3">Weather data from</span> <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>.</p>
+</dialog>
+
+<dialog class="sheet" id="confirm-sheet" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <h2 id="confirm-title" data-t="wipe_q">Delete everything?</h2>
+  <p class="note" id="confirm-text" data-t="wipe_p">This removes every saved birthday and setting from this device. It can’t be undone.</p>
+  <div class="stack">
+    <button type="button" class="btn danger solid" id="confirm-wipe" data-t="wipe">Delete everything</button>
+    <button type="button" class="btn quiet" data-close data-t="keep_data">Keep my data</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="share-sheet" aria-labelledby="share-title">
+  <div class="sheet-head"><h2 id="share-title" data-t="share_title">Share this age</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <img id="share-image" alt="">
+  <div class="actions">
+    <button type="button" class="btn" id="share-send"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.800 7.300 12 3.200l4.200 4.100M5 12.500v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share_pic">Share picture</span></button>
+    <button type="button" class="btn quiet" id="share-save" data-t="save_pic">Save picture</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="wish-sheet" aria-labelledby="wish-title">
+  <div class="sheet-head"><h2 id="wish-title" data-t="wish_t">Send a wish</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="wishes" id="wishes" role="radiogroup" aria-labelledby="wish-title"></div>
+  <div class="field">
+    <label for="wish-text" data-t="message">Message</label>
+    <textarea id="wish-text" rows="4" maxlength="600"></textarea>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" id="wish-send"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.800 7.300 12 3.200l4.200 4.100M5 12.500v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="send">Share message</span></button>
+    <button type="button" class="btn quiet" id="wish-copy" data-t="copy">Copy</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="language-sheet" aria-labelledby="language-title">
+  <div class="sheet-head"><h2 id="language-title" data-t="language">Language</h2><button type="button" class="icon-btn" data-close data-t-label="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="languages" id="languages" role="radiogroup" aria-labelledby="language-title"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">AgeSky needs JavaScript. Turn it on in your browser settings, then reload this page.</p></noscript>
+
+<script src="assets/js/native.js" defer></script>
+<script src="assets/js/zones.js" defer></script>
+<script src="assets/js/age.js" defer></script>
+<script src="assets/js/facts.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/store.js" defer></script>
+<script src="assets/js/sky.js" defer></script>
+<script src="assets/js/orbit.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
